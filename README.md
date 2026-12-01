@@ -39,6 +39,9 @@ data is read over a connection, not from broadcasts.
   minute by default (30 s to 1 h, change it in the integration's options). While the phone app is connected, Home Assistant cannot
   read the meter, and the other way round.
 * **On battery the meter switches itself off** after a few minutes. Keep it **plugged in with USB-C** for continuous monitoring.
+* **After a Home Assistant restart the meter can stop advertising**, even on USB power. Unplugging it does not wake it; press its
+  **pair button** and Home Assistant reads it within seconds. [docs/unavailable-alert.md](docs/unavailable-alert.md) has an
+  automation that tells you when to press it.
 * Conductivity reads lower than the phone app shows. The raw value is reported unchanged.
 * Tested with one meter. Tested with Home Assistant 2026.11 on a Raspberry Pi 5.
 
